@@ -5,6 +5,7 @@ import br.com.fiap.localtec.demo.entities.Aluguel;
 import br.com.fiap.localtec.demo.entities.Pessoa;
 import br.com.fiap.localtec.demo.services.AluguelService;
 import br.com.fiap.localtec.demo.services.PessoaService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -41,7 +42,7 @@ public class AluguelController {
 
 
     @PostMapping
-    public ResponseEntity<Void> save(@RequestBody AluguelRequestDTO aluguel){
+    public ResponseEntity<Void> save(@Valid @RequestBody AluguelRequestDTO aluguel){
         logger.info("POST -> /alugueis");
         this.aluguelService.save(aluguel);
         return ResponseEntity.status(201).build();

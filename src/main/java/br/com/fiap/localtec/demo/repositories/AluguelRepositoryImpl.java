@@ -19,7 +19,7 @@ public class AluguelRepositoryImpl implements AluguelRepository {
     public Optional<Aluguel> findById(Long id) {
         return this.jdbcClient
                 .sql("SELECT a.id, a.pessoa_id, a.veiculo_id, a.data_inicio, a.data_fim, a.valor_total, " +
-                        "p.nome AS pessoa_nome, p.cpf AS pessoa_cpf " +
+                        "p.nome AS pessoa_nome, p.cpf AS pessoa_cpf, " +
                         "v.modelo AS veiculo_modelo, v.placa AS veiculo_placa " +
                         "FROM alugueis a " + "INNER JOIN pessoas p ON a.pessoa_id = p.id " + "INNER JOIN veiculos v ON a.veiculo_id = v.id " +
                         "WHERE a.id = :id")
@@ -32,7 +32,7 @@ public class AluguelRepositoryImpl implements AluguelRepository {
     public List<Aluguel> getall(int size, int offset) {
         return this.jdbcClient
                 .sql("SELECT a.id, a.pessoa_id, a.veiculo_id, a.data_inicio, a.data_fim, a.valor_total, " +
-                        "p.nome AS pessoa_nome, p.cpf AS pessoa_cpf " +
+                        "p.nome AS pessoa_nome, p.cpf AS pessoa_cpf, " +
                         "v.modelo AS veiculo_modelo, v.placa AS veiculo_placa " +
                         "FROM alugueis a " + "INNER JOIN pessoas p ON a.pessoa_id = p.id " + "INNER JOIN veiculos v ON a.veiculo_id = v.id " +
                         "LIMIT :size OFFSET :offset")
@@ -46,11 +46,11 @@ public class AluguelRepositoryImpl implements AluguelRepository {
     public Integer save(Aluguel aluguel) {
         return this .jdbcClient
                 .sql("INSERT INTO alugueis (pessoa_id, veiculo_id, data_inicio, data_fim, valor_total) VALUES (:pessoaId, :veiculoId, :dataInicio, :dataFim, :valorTotal)")
-                .param("pessoa_id", aluguel.getIdPessoa())
-                .param("veiculo_id", aluguel.getIdVeiculo())
-                .param("data_inicio", aluguel.getDataInicio())
-                .param("data_fim", aluguel.getDataFim())
-                .param("valor_total", aluguel.getValorTotal())
+                .param("pessoaId", aluguel.getIdPessoa())
+                .param("veiculoId", aluguel.getIdVeiculo())
+                .param("dataInicio", aluguel.getDataInicio())
+                .param("dataFim", aluguel.getDataFim())
+                .param("valorTotal", aluguel.getValorTotal())
                 .update();
     }
 
@@ -58,11 +58,11 @@ public class AluguelRepositoryImpl implements AluguelRepository {
     public Integer update(Aluguel aluguel, Long id) {
         return this.jdbcClient
                 .sql("UPDATE alugueis SET pessoa_id = :pessoaId, veiculo_id = :veiculoId, data_inicio = :dataInicio, data_fim = :dataFim, valor_total = :valorTotal WHERE id = :id")
-                .param("pessoa_id", aluguel.getIdPessoa())
-                .param("veiculo_id", aluguel.getIdVeiculo())
-                .param("data_inicio", aluguel.getDataInicio())
-                .param("data_fim", aluguel.getDataFim())
-                .param("valor_total", aluguel.getValorTotal())
+                .param("pessoaId", aluguel.getIdPessoa())
+                .param("veiculoId", aluguel.getIdVeiculo())
+                .param("dataInicio", aluguel.getDataInicio())
+                .param("dataFim", aluguel.getDataFim())
+                .param("valorTotal", aluguel.getValorTotal())
                 .param("id", id)
                 .update();
     }
