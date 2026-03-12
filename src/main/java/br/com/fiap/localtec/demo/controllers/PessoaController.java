@@ -1,7 +1,9 @@
 package br.com.fiap.localtec.demo.controllers;
 
+import br.com.fiap.localtec.demo.dtos.PessoaRequestDTO;
 import br.com.fiap.localtec.demo.entities.Pessoa;
 import br.com.fiap.localtec.demo.services.PessoaService;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
@@ -38,14 +40,14 @@ public class PessoaController {
 
 
     @PostMapping
-    public ResponseEntity<Void> save(@RequestBody Pessoa pessoa){
+    public ResponseEntity<Void> save(@RequestBody @Valid PessoaRequestDTO pessoa){
         logger.info("POST -> /pessoas");
         this.pessoaService.save(pessoa);
         return ResponseEntity.status(201).build();
     }
 
     @PutMapping({"/{id}"})
-    public ResponseEntity<Void> update(@RequestBody Pessoa pessoa, @PathVariable("id") Long id){
+    public ResponseEntity<Void> update(@RequestBody @Valid PessoaRequestDTO pessoa, @PathVariable("id") Long id){
         logger.info("PUT -> /pessoas"+ id);
         this.pessoaService.update(pessoa, id);
         return ResponseEntity.status(204).build();

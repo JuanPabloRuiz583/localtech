@@ -49,7 +49,7 @@ public class AluguelController {
     }
 
     @PutMapping({"/{id}"})
-    public ResponseEntity<Void> update(@RequestBody AluguelRequestDTO aluguel, @PathVariable("id") Long id){
+    public ResponseEntity<Void> update(@Valid @RequestBody AluguelRequestDTO aluguel, @PathVariable("id") Long id){
         logger.info("PUT -> /alugueis"+ id);
         this.aluguelService.update(aluguel, id);
         return ResponseEntity.status(204).build();
